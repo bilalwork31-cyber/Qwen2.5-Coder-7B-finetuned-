@@ -1,0 +1,31 @@
+# Kaggle T4/P100 pinned-ish stack. Install order matters on Kaggle.
+# In the notebook, prefer:  pip install -q -U unsloth   (pulls compatible torch/trl/peft)
+#
+# --- training (stages 02/03) ---
+unsloth                      # QLoRA + fast kernels (installs its torch/triton combo)
+trl>=0.12.0                  # SFTTrainer / DPOTrainer
+peft>=0.13.0
+transformers>=4.46.0
+accelerate>=1.1.0
+bitsandbytes>=0.44.0
+datasets>=3.0.0
+sentencepiece
+protobuf
+
+# --- data prep (stage 01) ---
+huggingface_hub>=0.26.0
+anthropic>=0.40.0            # only if running the Opus distillation loop
+orjson
+tqdm
+pandas
+pyarrow
+
+# --- eval (stage 04) ---
+vllm>=0.6.3                  # optional local OpenAI-compatible server for harnesses
+evalplus                    # HumanEval+ / MBPP+
+# livecodebench: pip install git+https://github.com/LiveCodeBench/LiveCodeBench.git
+# repobench: clone github.com/Leolty/repobench
+# swe-bench scoring is OFF-Kaggle (Docker): pip install sb-cli  OR run on Modal
+
+# --- export (stage 05) ---
+# llama.cpp built by Unsloth's save_pretrained_gguf; no extra pip needed
