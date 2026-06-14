@@ -1,0 +1,16 @@
+# Ollama Modelfile for qwen-coder-agent
+# Build:   ollama create qwen-coder-agent -f deploy/Modelfile
+# Run:     ollama run qwen-coder-agent
+# Point the GGUF path at your stage-05 export.
+
+FROM ./out/gguf/model-q4_k_m.gguf
+
+# 7B q4 fits 32k context on 16GB; drop to 16384 for the 14B track.
+PARAMETER num_ctx 32768
+PARAMETER temperature 0.0
+PARAMETER top_p 0.9
+PARAMETER stop "<|im_end|>"
+
+# Qwen2.5 chat + tool-calling template (Ollama applies the GGUF's embedded
+# template; this SYSTEM is the agent persona — keep it in sync with src/schema.py).
+SYSTEM """You are an autonomous software engineering agent working inside a real code repository. Explore before editing (ls/glob/grep/read), reproduce the problem, make the smallest correct change (prefer search/replace edits), verify by running tests, then finish. Think step by step inside <think>...</think> before each tool call. Make exactly one tool call per step."""
